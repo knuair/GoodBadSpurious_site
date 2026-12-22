@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Interpreting and editing sparse visual features in frozen vision-language models. A research project by Juheon Park, Hankyul Jo, Haedong Jeong, and Jaehyup Lee.">
+  <meta property="og:title" content="The Good, the Bad, and the Spurious">
+  <meta property="og:description" content="Connecting sparse visual features to the video regions that activate them, and studying their effects on descriptions and anomaly judgments.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://knuair.github.io/GoodBadSpurious_site/">
+  <meta property="og:image" content="https://knuair.github.io/GoodBadSpurious_site/assets/paper-overview.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://knuair.github.io/GoodBadSpurious_site/">
+  <title>The Good, the Bad, and the Spurious</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/lato-regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="results-data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#abstract">Skip to content</a>
+  <main>
+    <header class="hero wrap">
+      <h1><span class="title-main">The <span class="good-text">Good</span>, the <span class="bad-text">Bad</span>,<br class="title-break"> and the <span class="spurious-text">Spurious</span></span> <span class="title-sub">Interpreting and Editing Sparse Features in Vision-Language Models for Video Anomaly Detection</span></h1>
+      <p class="authors"><span><a href="https://juheona.github.io/">Juheon Park</a><sup>1</sup></span><span>Hankyul Jo<sup>1</sup></span><span>Haedong Jeong<sup>2,†</sup></span><span><a href="https://sites.google.com/view/jaehyup-lee/" target="_blank" rel="noopener noreferrer">Jaehyup Lee</a><sup>1,†</sup></span></p>
+      <p class="affiliations"><span><sup>1</sup> Kyungpook National University</span><span><sup>2</sup> Sogang University</span></p>
+      <p class="author-note">Republic of Korea &nbsp; · &nbsp; † Corresponding authors</p>
+      <p class="publication-status">arXiv preprint · 2026</p>
+      <div class="resource-links" aria-label="Paper resources">
+        <a class="resource-button" href="https://arxiv.org/pdf/2612.05272" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11.5 2H5v16h11V6.5L11.5 2Zm0 0v4.5H16M8 10h5M8 13h5"/></svg>Paper</a>
+        <a class="resource-button" href="https://arxiv.org/abs/2612.05272" target="_blank" rel="noopener noreferrer"><span class="arxiv-icon" aria-hidden="true">χ</span>arXiv</a>
+        <a class="resource-button" href="#citation"><span class="citation-icon" aria-hidden="true">{ }</span>BibTeX</a>
+      </div>
+    </header>
+
+    <section class="teaser wrap" aria-labelledby="teaser-heading">
+      <h2 id="teaser-heading" class="teaser-question">What visual evidence shapes a model’s anomaly judgment?</h2>
+      <figure>
+        <button class="figure-button" type="button" data-zoom="assets/paper-overview.webp" data-caption="Overview: learning sparse features, identifying candidate types, and examining the effects of interventions." aria-label="Enlarge the framework overview"><img width="2490" height="1280" src="assets/paper-overview.webp" alt="Framework overview showing a Top-K sparse autoencoder at visual encoder block 15, Good, Bad, and Spurious feature examples, and output changes after intervention." fetchpriority="high"></button>
+        <figcaption>We connect sparse features to the video regions that activate them, then edit selected directions to examine changes in generated descriptions and anomaly judgments.</figcaption>
+      </figure>
+    </section>
+
+    <section id="abstract" class="section abstract-section narrow" aria-labelledby="abstract-heading">
+      <h2 id="abstract-heading">Abstract</h2>
+      <p>Vision-language and video models achieve strong performance across a wide range of downstream tasks, including video anomaly detection (VAD), yet their internal visual representations remain difficult to interpret. We trace individual feature activations back to representative frames and spatial regions, enabling direct inspection of the visual evidence associated with each feature.</p>
+      <p>Using real-world videos containing both normal scenes and anomalous events, we identify recurring activation patterns corresponding to objects, visual states, motion, interactions, and higher-level events. We further compare these patterns across models to examine which visual concepts are shared and which exhibit model-specific characteristics.</p>
+      <p>In the context of VAD, this analysis provides a representation-level view of the visual information underlying anomaly-related video understanding, beyond aggregate detection performance. Our study provides an empirical view of how modern video encoders organize visual information and demonstrates how sparse activations can serve as an interpretable lens for comparing internal video representations.</p>
+    </section>
+
+    <section class="section method-section wrap" aria-labelledby="method-heading">
+      <h2 id="method-heading">From internal features to visual evidence</h2>
+      <p class="section-intro">We study the frozen visual encoders of InternVL2-8B and InternVL3-8B, learning a separate sparse dictionary for each model.</p>
+      <div class="method-grid">
+        <div><h3>Learn sparse features</h3><p>A Top-K sparse autoencoder decomposes the residual update <span class="inline-math">x = h<sub>out</sub> − h<sub>in</sub></span> at block 15 into a dictionary of 4,096 features, retaining up to 30 active features per token.</p></div>
+        <div><h3>Ground them in video</h3><p>Spatial activation maps reveal where a feature responds. The eight highest-activating frames from distinct training videos provide exemplars for interpretation and text-anchor matching.</p></div>
+        <div><h3>Examine their influence</h3><p>We modify selected feature contributions while keeping input frames, prompts, and model parameters fixed, then compare descriptions and anomaly judgments.</p></div>
+      </div>
+    </section>
+
+    <section class="section atlas-section wrap" aria-labelledby="atlas-heading">
+      <h2 id="atlas-heading">A closer look at sparse visual features</h2>
+      <p class="section-intro">Explore the visual responses, dictionary structure, and candidate feature types reported in the paper.</p>
+      <div class="figure-tabs" role="tablist" aria-label="Sparse feature analysis">
+        <button id="tab-concepts" role="tab" aria-selected="true" aria-controls="panel-concepts" data-tab="concepts" tabindex="0">Visual concepts</button>
+        <button id="tab-map" role="tab" aria-selected="false" aria-controls="panel-map" data-tab="map" tabindex="-1">Decoder geometry</button>
+        <button id="tab-types" role="tab" aria-selected="false" aria-controls="panel-types" data-tab="types" tabindex="-1">Candidate types</button>
+      </div>
+      <div class="atlas-panel" id="panel-concepts" role="tabpanel" aria-labelledby="tab-concepts">
+        <figure><button class="figure-button" type="button" data-zoom="assets/feature-gallery.webp" data-caption="Sparse visual features and their spatial responses across representative video frames." aria-label="Enlarge the visual feature gallery"><img width="2490" height="2280" src="assets/feature-gallery.webp" loading="lazy" alt="Original paper gallery of sparse features highlighting recurring objects, appearance patterns, overlaid text, and image boundaries in video frames."></button><figcaption>Sparse features repeatedly highlight recognizable visual content across videos. Similar concepts can appear in both encoders, while their independently learned feature indices are not aligned.</figcaption></figure>
+      </div>
+      <div class="atlas-panel" id="panel-map" role="tabpanel" aria-labelledby="tab-map" hidden>
+        <figure><button class="figure-button" type="button" data-zoom="assets/feature-map.webp" data-caption="UMAP visualizations of 4,096 SAE decoder directions, colored by semantic labels." aria-label="Enlarge the decoder geometry figure"><img width="2490" height="785" src="assets/feature-map.webp" loading="lazy" alt="UMAP visualizations of the 4,096 decoder directions for two visual encoders, colored by semantic label."></button><figcaption>Decoder directions show local concentrations of related semantic labels, alongside substantial mixing. The visualization uses cosine distance, 30 nearest neighbors, and a minimum distance of zero.</figcaption></figure>
+      </div>
+      <div class="atlas-panel" id="panel-types" role="tabpanel" aria-labelledby="tab-types" hidden>
+        <figure><button class="figure-button" type="button" data-zoom="assets/feature-types.webp" data-caption="Examples of Good, Bad, and Spurious candidate features in the InternVL2-8B SAE." aria-label="Enlarge the candidate feature examples"><img width="2490" height="1260" src="assets/feature-types.webp" loading="lazy" alt="Examples of Good, Bad, and Spurious candidate features, with activated image patches outlined in yellow."></button><figcaption>Each feature is shown with two highly activating training frames. Bright regions outlined in yellow indicate the activated patches.</figcaption></figure>
+      </div>
+      <div class="type-grid">
+        <div class="feature-type good"><h3>Good <span>Class-related</span></h3><p>Candidates associated with anomaly-class cues, such as flames and smoke.</p></div>
+        <div class="feature-type bad"><h3>Bad <span>Bias-related</span></h3><p>Candidates associated with observable personal attributes for bias analysis.</p></div>
+        <div class="feature-type spurious"><h3>Spurious <span>Shortcut-related</span></h3><p>Candidates associated with recording, presentation, or contextual cues, such as text overlays and borders.</p></div>
+      </div>
+      <p class="interpretation-note">These are text-anchor-selected candidate types. Membership alone does not establish a feature’s usefulness, harmfulness, or causal role.</p>
+    </section>
+
+    <section class="section wrap" aria-labelledby="activation-heading">
+      <h2 id="activation-heading">A feature’s meaning depends on its activation</h2>
+      <p class="section-intro">High-activation examples can be visually specific. Weaker responses reveal where that interpretation becomes less consistent.</p>
+      <figure><button class="figure-button" type="button" data-zoom="assets/activation-strength.webp" data-caption="Activation distribution and high-, middle-, and low-activation examples for the flames feature in InternVL3-8B." aria-label="Enlarge the activation-strength analysis"><img width="2490" height="530" src="assets/activation-strength.webp" loading="lazy" alt="Histogram and representative video frames for a flames feature in InternVL3-8B, comparing high, middle, and low activation strengths."></button><figcaption>For the displayed flames feature, the strongest responses provide the clearest semantic evidence. Frame activation is the maximum patch activation; the histogram includes nonzero responses.</figcaption></figure>
+    </section>
+
+    <section class="section wrap" aria-labelledby="intervention-heading">
+      <h2 id="intervention-heading">From feature semantics to model behavior</h2>
+      <p class="section-intro">Editing selected feature directions lets us examine their influence on descriptions and anomaly scores under identical input frames and prompts.</p>
+      <div class="intervention-key" aria-label="Intervention methods"><div><strong>Orth.</strong><span>Project out the selected decoder subspace</span></div><div><strong>×0</strong><span>Suppress the selected feature contributions</span></div><div><strong>×−10</strong><span>Reverse and amplify the selected contributions</span></div></div>
+      <figure><button class="figure-button" type="button" data-zoom="assets/interventions.webp" data-caption="Examples of single-feature interventions on VERA, using identical frames and prompts before and after editing." aria-label="Enlarge the intervention examples"><img width="2490" height="1150" src="assets/interventions.webp" loading="lazy" alt="Original paper examples comparing VERA descriptions and anomaly judgments before and after individual Good, Bad, and Spurious feature interventions."></button><figcaption>Feature edits can change the described visual evidence and the anomaly judgment. Incidental artifacts can influence a judgment even when the artifact is not explicitly mentioned in the generated description.</figcaption></figure>
+    </section>
+
+    <section id="results" class="section results-section wrap" aria-labelledby="results-heading">
+      <h2 id="results-heading">Small overall changes can hide large class effects</h2>
+      <p class="section-intro">Explore the reported frame-level AUC changes across anomaly classes. A visually interpretable feature does not necessarily improve detection when edited.</p>
+      <div class="results-panel">
+        <div class="results-toolbar"><div><p class="experiment-label">VERA · UCF-Crime · ×−10 intervention</p><label for="class-select">Evaluation class</label><div class="select-wrap"><select id="class-select" aria-describedby="results-note"></select><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></div></div><div class="baseline"><span>Baseline frame AUC</span><strong id="baseline-auc">75.3<span>%</span></strong></div></div>
+        <div class="chart-heading"><span>Intervened feature set</span><span>ΔAUC <span class="unit">(percentage points)</span></span></div>
+        <div id="results-chart" class="results-chart"></div>
+        <div class="chart-axis" aria-hidden="true"><span>−25</span><span>0</span><span>+25 pp</span></div>
+        <p id="results-status" class="sr-only" aria-live="polite"></p>
+        <p class="results-note" id="results-note">Values are changes relative to the baseline, as reported in the paper. Positive values indicate higher AUC; negative values indicate lower AUC. “All classes” uses the entire test set.</p>
+      </div>
+      <details class="full-results"><summary>View the full reported table</summary><div class="table-scroll" tabindex="0" role="region" aria-label="Full class-wise intervention results"><table id="results-table"></table></div></details>
+      <p class="protocol-note">Evaluation follows the paper’s controlled VERA protocol: inference every 160 frames, binary outputs used as scores, and no scene-context ensembling or temporal-context refinement. The supplementary material reports further experiments with HeadHunt-VAD, SteerVAD, and CoReVAD.</p>
+      <noscript><p>The paper contains the complete numerical results. Enable JavaScript to use the class selector and results table.</p></noscript>
+    </section>
+
+    <section id="citation" class="section citation-section narrow" aria-labelledby="citation-heading">
+      <div class="citation-heading"><h2 id="citation-heading">BibTeX</h2><button id="copy-citation" class="copy-button" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="10" height="11" rx="1.5"/><path d="M13 7V3.5A1.5 1.5 0 0 0 11.5 2h-8A1.5 1.5 0 0 0 2 3.5v9A1.5 1.5 0 0 0 3.5 14H7"/></svg><span>Copy</span></button></div>
+      <pre><code id="bibtex">@misc{park2026goodbadspurious,
+  title={The Good, the Bad, and the Spurious: Interpreting and Editing Sparse Features in Vision-Language Models for Video Anomaly Detection},
+  author={Juheon Park and Hankyul Jo and Haedong Jeong and Jaehyup Lee},
+  year={2026},
+  eprint={2612.05272},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2612.05272}
+}</code></pre>
+      <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap"><p>The Good, the Bad, and the Spurious</p><p><a href="https://knuair.github.io/" target="_blank" rel="noopener noreferrer">AIR Lab · Kyungpook National University</a><span>·</span><a href="https://arxiv.org/abs/2612.05272" target="_blank" rel="noopener noreferrer">arXiv:2612.05272</a><span>·</span>2026</p></div></footer>
+  <dialog id="figure-dialog" aria-label="Expanded paper figure"><div class="dialog-bar"><p id="dialog-title">Paper figure</p><button class="dialog-close" type="button" aria-label="Close expanded figure"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div><div class="dialog-image-wrap"><img id="dialog-image" alt=""></div><p id="dialog-caption"></p></dialog>
+</body>
+</html>
